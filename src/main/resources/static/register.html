@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Register | Smart Expense Tracker</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            padding: 35px;
+            width: 100%;
+            max-width: 420px;
+            border-radius: 16px;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.08);
+        }
+
+        .brand {
+            color: #059669;
+            font-weight: bold;
+            text-align: center;
+            font-size: 15px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #0f172a;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 28px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: bold;
+            color: #334155;
+            margin-bottom: 8px;
+        }
+
+        input:not([type="hidden"]) {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            margin-bottom: 18px;
+            font-size: 15px;
+        }
+
+        input:focus {
+            outline: 2px solid #10b981;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #059669;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #047857;
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .login {
+            text-align: center;
+            margin-top: 22px;
+            font-size: 14px;
+            color: #64748b;
+        }
+
+        a {
+            color: #059669;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        #message {
+            color: #dc2626;
+            font-size: 14px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="brand">SMART EXPENSE TRACKER</div>
+
+    <h1>Create Account</h1>
+
+    <p class="subtitle">
+        Take control of your finances.
+    </p>
+
+    <p id="message" role="alert"></p>
+
+    <form action="/register" method="post">
+
+        <input type="hidden" id="csrf">
+
+        <label for="name">Full Name</label>
+        <input type="text" id="name" name="name"
+               placeholder="Enter your full name"
+               maxlength="100" required>
+
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email"
+               placeholder="Enter your email"
+               maxlength="254" required>
+
+        <label for="password">Password</label>
+        <input type="password" id="password"
+               name="password"
+               placeholder="Minimum 8 characters"
+               minlength="8" maxlength="72"
+               autocomplete="new-password" required>
+
+        <button type="submit" id="submitBtn" disabled>
+            Create Account
+        </button>
+
+    </form>
+
+    <div class="login">
+        Already have an account?
+        <a href="/login">Sign in</a>
+    </div>
+
+</div>
+
+<script>
+    const params = new URLSearchParams(
+        window.location.search
+    );
+
+    const message = document.getElementById("message");
+
+    if (params.get("error") === "duplicate") {
+        message.textContent = "Email already registered.";
+    }
+
+    if (params.get("error") === "invalid") {
+        message.textContent = "Please enter valid details.";
+    }
+
+    fetch("/register?csrf")
+        .then(response => {
+            if (!response.ok) {
+                throw new Error("Request failed");
+            }
+            return response.json();
+        })
+        .then(data => {
+            const csrf = document.getElementById("csrf");
+            csrf.name = data.parameterName;
+            csrf.value = data.token;
+
+            document.getElementById("submitBtn")
+                .disabled = false;
+        })
+        .catch(() => {
+            message.textContent =
+                "Unable to connect. Please refresh the page.";
+        });
+</script>
+
+</body>
+</html>

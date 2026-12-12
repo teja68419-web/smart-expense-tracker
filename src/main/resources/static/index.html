@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Expense Tracker</title>
+
+    <link rel="stylesheet" href="/dashboard.css">
+</head>
+
+<body>
+
+<header>
+
+    <h2>Smart Expense Tracker</h2>
+
+    <form action="/logout" method="post">
+
+        <input type="hidden" id="csrf">
+
+        <button id="logoutBtn" disabled>
+            Logout
+        </button>
+
+    </form>
+
+</header>
+
+<main>
+
+    <h1>Financial Dashboard</h1>
+
+    <p class="subtitle">
+        Track your spending. Manage your budget.
+        Build better financial habits.
+    </p>
+
+    <div class="cards">
+
+        <div class="card">
+            <p>Total Income</p>
+            <h2 class="income" id="totalIncome">
+                ₹0.00
+            </h2>
+        </div>
+
+        <div class="card">
+            <p>Total Expenses</p>
+            <h2 class="expense" id="totalExpense">
+                ₹0.00
+            </h2>
+        </div>
+
+        <div class="card">
+            <p>Available Balance</p>
+            <h2 class="balance" id="balance">
+                ₹0.00
+            </h2>
+        </div>
+
+        <div class="card">
+            <p>Monthly Budget</p>
+            <h2 class="budget" id="budgetCard">
+                Not set
+            </h2>
+        </div>
+
+    </div>
+
+    <section class="panel">
+
+        <h2>Add Transaction</h2>
+
+        <form id="transactionForm">
+
+            <div class="form-grid">
+
+                <div>
+                    <label for="type">Type</label>
+
+                    <select id="type" required>
+                        <option value="INCOME">
+                            Income
+                        </option>
+
+                        <option value="EXPENSE">
+                            Expense
+                        </option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="amount">
+                        Amount (₹)
+                    </label>
+
+                    <input type="number"
+                           id="amount"
+                           min="0.01"
+                           max="9999999999999.99"
+                           step="0.01"
+                           placeholder="Enter amount"
+                           required>
+                </div>
+
+                <div>
+                    <label for="category">
+                        Category
+                    </label>
+
+                    <input type="text"
+                           id="category"
+                           placeholder="Food, Salary, Travel"
+                           maxlength="100"
+                           required>
+                </div>
+
+                <div>
+                    <label for="date">Date</label>
+
+                    <input type="date"
+                           id="date"
+                           required>
+                </div>
+
+                <div>
+                    <label for="description">
+                        Description
+                    </label>
+
+                    <input type="text"
+                           id="description"
+                           placeholder="Optional"
+                           maxlength="255">
+                </div>
+
+            </div>
+
+            <br>
+
+            <button type="submit" id="addBtn" disabled>
+                Add Transaction
+            </button>
+
+            <p id="message" role="alert"></p>
+
+        </form>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>Transaction History</h2>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+
+                <tr>
+                    <th>Date</th>
+                    <th>Type</th>
+                    <th>Category</th>
+                    <th>Description</th>
+                    <th>Amount</th>
+                    <th>Action</th>
+                </tr>
+
+                </thead>
+
+                <tbody id="transactionTable"></tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>Monthly Budget Management</h2>
+
+        <form id="budgetForm">
+
+            <div class="form-grid">
+
+                <div>
+
+                    <label for="budgetMonth">
+                        Select Month
+                    </label>
+
+                    <input type="month"
+                           id="budgetMonth"
+                           required>
+
+                </div>
+
+                <div>
+
+                    <label for="budgetAmount">
+                        Monthly Budget (₹)
+                    </label>
+
+                    <input type="number"
+                           id="budgetAmount"
+                           min="0.01"
+                           step="0.01"
+                           max="9999999999999.99"
+                           placeholder="Enter monthly budget"
+                           required>
+
+                </div>
+
+            </div>
+
+            <br>
+
+            <button type="submit" id="budgetBtn" disabled>
+                Set Budget
+            </button>
+
+        </form>
+
+        <div class="cards">
+
+            <div class="card">
+
+                <p>Monthly Budget</p>
+
+                <h2 class="budget" id="monthlyBudget">
+                    ₹0.00
+                </h2>
+
+            </div>
+
+            <div class="card">
+
+                <p>Amount Spent</p>
+
+                <h2 class="expense" id="budgetSpent">
+                    ₹0.00
+                </h2>
+
+            </div>
+
+            <div class="card">
+
+                <p>Remaining Budget</p>
+
+                <h2 class="income" id="budgetRemaining">
+                    ₹0.00
+                </h2>
+
+            </div>
+
+        </div>
+
+        <h3>Budget Utilization</h3>
+
+        <progress id="budgetProgress"
+                  value="0"
+                  max="100"
+                  style="width: 100%; height: 25px;">
+        </progress>
+
+        <p id="budgetPercentage">0%</p>
+
+        <p id="budgetStatus" role="status">
+            Budget not set
+        </p>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>Expense Analytics</h2>
+
+        <p class="subtitle">
+            Understand your category-wise spending.
+        </p>
+
+        <div style="max-width: 380px; margin: 20px auto;">
+
+            <canvas id="expenseChart"></canvas>
+
+        </div>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>Monthly Income & Expense Report</h2>
+
+        <p class="subtitle">
+            Compare your monthly financial performance.
+        </p>
+
+        <div style="max-width: 250px; margin-bottom: 20px;">
+
+            <label for="reportYear">
+                Select Year
+            </label>
+
+            <select id="reportYear"></select>
+
+            <br><br>
+
+            <button type="button" id="downloadReportBtn">
+                Download CSV Report
+            </button>
+
+        </div>
+
+        <div style="width: 100%; max-width: 950px; margin: auto;">
+
+            <canvas id="monthlyChart"></canvas>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+
+    Smart Expense Tracker | Personal Finance Management
+
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+
+<script src="/dashboard.js"></script>
+
+</body>
+</html>
