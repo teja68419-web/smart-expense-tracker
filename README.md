@@ -153,7 +153,9 @@ http://localhost:8080
 
 ## Live Demo
 
-Deployment in progress.
+[Launch Smart Expense Tracker](https://smart-expense-tracker-production-72c499b0.up.railway.app)
+
+The application is deployed on Railway with a cloud MySQL database.
 
 ## Developer
 
