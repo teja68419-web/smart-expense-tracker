@@ -151,11 +151,13 @@ http://localhost:8080
 - Financial data visualization
 - Git and GitHub integration
 
-## Live Demo
+## Project Demo
 
-[Launch Smart Expense Tracker](https://smart-expense-tracker-production-72c499b0.up.railway.app)
+The application can be run locally using Spring Boot and MySQL.
 
-The application is deployed on Railway with a cloud MySQL database.
+Local URL: http://localhost:8080
+
+Cloud deployment is currently inactive.
 
 ## Developer
 
