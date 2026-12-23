@@ -173,4 +173,4 @@ GitHub: https://github.com/teja68419-web
 
 ### Financial Dashboard
 
-![Financial Dashboard](financial-dashboard.png)
+![Financial Dashboard](financial-Dashboard.png)
