@@ -165,3 +165,12 @@ Developed by Teja
 
 GitHub: https://github.com/teja68419-web
 ![Smart Expense Tracker Dashboard](dashboard.png.png)
+## Project Screenshots
+
+### Login Page
+
+![Login Page](dashboard.png.png)
+
+### Financial Dashboard
+
+![Financial Dashboard](financial-dashboard.png)
