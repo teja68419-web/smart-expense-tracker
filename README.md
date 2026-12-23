@@ -164,3 +164,8 @@ Cloud deployment is currently inactive.
 Developed by Teja
 
 GitHub: https://github.com/teja68419-web
+## Project Screenshot
+
+### Financial Dashboard
+
+![Smart Expense Tracker Dashboard](dashboard.png)
